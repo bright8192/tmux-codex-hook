@@ -1,0 +1,17 @@
+enums:
+  - "y"
+  - "Y"
+  - "yes"
+  - "no"
+  - "n"
+  - "1"
+  - "2"
+  - "3"
+  - "q"
+  - "quit"
+  - "exit"
+
+short_token:
+  max_len: 48
+  charset_regex: '^[A-Za-z0-9._:/@+-]+$'
+  auto_append_newline: true

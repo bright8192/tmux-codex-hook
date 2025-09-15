@@ -1,0 +1,37 @@
+# 全局LLM设置（可被per_pane配置覆盖）
+use_llm: false
+
+triggers:
+  - name: confirm_yes
+    pattern: '(^|\n)Are you sure.*\?\s*$'
+    send: "yes\n"
+  - name: continue_Y
+    pattern: '(^|\n)Continue\?\s*\[Y/n\]\s*$'
+    send: "Y\n"
+  - name: accept_ssh_fingerprint
+    pattern: '(^|\n)Are you sure you want to continue connecting \(yes/no\)\?\s*$'
+    send: "yes\n"
+  - name: name_prompt
+    pattern: '(^|\n)Name:\s*$'
+    send: "Alice\n"
+
+deny_patterns:
+  - '(?i)password'
+  - '(?i)passphrase'
+  - '(?i)2fa|otp|totp'
+  - '(?i)private\s+key'
+  - '(?i)credit\s*card|cvv'
+
+llm_gate_keywords:
+  - 'Username:'
+  - 'Project name:'
+  - 'Enter selection'
+  - 'Continue?'
+  - 'Select option'
+
+per_pane:
+  "%3":
+    enabled: true
+    use_llm: false
+  "%5":
+    enabled: false

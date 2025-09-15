@@ -1,0 +1,30 @@
+# tmux-hook 主配置文件
+# 包含所有可配置的系统参数
+
+# 日志相关配置
+logging:
+  log_glob: "/tmp/tmux-*.log"  # 日志文件匹配模式
+  ring_max_lines: 160          # 环形缓冲区最大行数
+  poll_interval: 0.12          # 轮询间隔（秒）
+
+# 注入控制配置
+injection:
+  cooldown: 0.8                # 注入冷却时间（秒）
+  context_max_chars: 1800      # LLM上下文最大字符数
+
+# LLM配置
+llm:
+  ollama:
+    url: "http://127.0.0.1:11434/api/generate"
+    model: "qwen2.5:7b-instruct"
+    timeout: 6
+  prompt_sys: |
+    You are a CLI co-pilot. If the program is clearly waiting for a SHORT input 
+    (e.g., y/n, a small number, one word, short path), reply ONLY that input. 
+    If not sure, reply EMPTY.
+    Single-line only. No explanations.
+
+# 默认配置
+defaults:
+  use_llm: false               # 默认是否使用LLM
+  enabled: true                # 默认是否启用钩子
